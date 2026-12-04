@@ -1,4 +1,4 @@
-const CACHE_NAME = 'paycheck-radar-cache-v1';
+const CACHE_NAME = 'paycheck-radar-cache-v3';
 const ASSETS = ['./', './index.html', './style.css', './app.js', './manifest.json'];
 
 self.addEventListener('install', (e) => {
