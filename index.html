@@ -7,18 +7,21 @@
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0f172a" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <div class="app-container">
     <!-- الهيدر -->
     <header class="app-header">
-      <div class="header-text">
-        <h1>رادار القبض</h1>
-        <p class="subtitle">رتّب أولوياتك أول ما القبض ينزل.. واعرف كل جنيه راح فين</p>
-      </div>
-      <div class="header-actions">
+      <div class="header-top-row">
+        <div class="header-text">
+          <h1>رادار القبض</h1>
+          <p class="subtitle">رتّب أولوياتك أول ما القبض ينزل.. واعرف كل جنيه راح فين</p>
+        </div>
         <span id="offlineBadge" class="badge-online">يعمل أوفلاين ✓</span>
+      </div>
+
+      <div class="header-actions">
         <button id="installAppBtn" class="btn btn-install" title="تثبيت التطبيق على جهازك أو موبايلك">
           📲 دوس هنا للتثبيت
         </button>
@@ -136,6 +139,6 @@
     </section>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
