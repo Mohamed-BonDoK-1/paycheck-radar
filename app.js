@@ -267,7 +267,7 @@ function render() {
       </td>
       <td>${item.paidDate}</td>
       <td>
-        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.82rem;" onclick="restoreFromArchive('${item.id}')">
+        <button class="btn btn-secondary" style="padding: 6px 10px; font-size: 0.8rem; width: auto;" onclick="restoreFromArchive('${item.id}')">
           ↩️ إرجاع
         </button>
       </td>
@@ -307,7 +307,7 @@ window.addEventListener('appinstalled', () => {
 
 // تسجيل Service Worker عشان يشتغل أوفلاين
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=4').catch(() => {});
 }
 
 loadState();
