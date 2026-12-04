@@ -19,6 +19,9 @@
       </div>
       <div class="header-actions">
         <span id="offlineBadge" class="badge-online">يعمل أوفلاين ✓</span>
+        <button id="installAppBtn" class="btn btn-install" title="تثبيت التطبيق على جهازك أو موبايلك">
+          📲 دوس هنا للتثبيت
+        </button>
         <button id="newMonthBtn" class="btn btn-secondary" title="إعادة تفعيل الالتزامات الشهرية وتصفير المدفوعات">
           🔄 بداية شهر جديد
         </button>
@@ -62,7 +65,7 @@
       <form id="itemForm" class="item-form">
         <input type="text" id="itemTitle" placeholder="اسم البند (مثلاً: إيجار، نت، قسط، سماعة...)" required />
         <input type="number" id="itemAmount" placeholder="المبلغ (ج.م)" min="1" required />
-        
+
         <select id="itemPriority">
           <option value="essential">🔥 مهم (أولوية أولى)</option>
           <option value="non_essential">✨ غير مهم (رغبة / رفاهية)</option>
@@ -107,7 +110,7 @@
       </div>
     </section>
 
- <!-- جدول الأرشيف -->
+    <!-- جدول الأرشيف -->
     <section id="archiveTab" class="tab-content">
       <div class="archive-header">
         <p class="subtitle">البنود اللي تم دفعها بتتحفظ هنا؛ تقدر ترجّع أي بند للقائمة لو دوست غلط أو تمسحه نهائيًا.</p>
