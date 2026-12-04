@@ -1,0 +1,9 @@
+{
+  "name": "رادار القبض",
+  "short_name": "رادار القبض",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#10b981",
+  "icons": []
+}

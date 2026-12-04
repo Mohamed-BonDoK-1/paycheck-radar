@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رادار القبض | إدارة الأولويات والالتزامات</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- الهيدر -->
+    <header class="app-header">
+      <div>
+        <h1>رادار القبض</h1>
+        <p class="subtitle">رتّب أولوياتك أول ما القبض ينزل.. واعرف كل جنيه راح فين</p>
+      </div>
+      <div class="header-actions">
+        <span id="offlineBadge" class="badge-online">يعمل أوفلاين ✓</span>
+        <button id="newMonthBtn" class="btn btn-secondary" title="إعادة تفعيل الالتزامات الشهرية وتصفير المدفوعات">
+          🔄 بداية شهر جديد
+        </button>
+      </div>
+    </header>
+
+    <!-- إدخال القبض والكروت المالية -->
+    <section class="salary-section">
+      <div class="salary-input-card">
+        <label for="salaryInput">إجمالي القبض الحالي (ج.م)</label>
+        <div class="input-group">
+          <input type="number" id="salaryInput" placeholder="مثلاً: 10000" min="0" />
+          <button id="saveSalaryBtn" class="btn btn-primary">تحديث القبض</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">إجمالي القبض</span>
+          <strong class="stat-value" id="totalSalaryDisplay">0 ج.م</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">تم دفعه</span>
+          <strong class="stat-value paid-color" id="totalPaidDisplay">0 ج.م</strong>
+        </div>
+        <div class="stat-card highlight-card" id="remainingCard">
+          <span class="stat-label">المتبقي الفعلي معاك</span>
+          <strong class="stat-value" id="remainingDisplay">0 ج.م</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- تنبيه لو الالتزامات المهمة أكبر من القبض -->
+    <div id="deficitAlert" class="alert-box hidden">
+      ⚠️ تنبيه: إجمالي التزاماتك المهمة أكبر من القبض الحالي! راجع البنود أو أجّل غير الضروري.
+    </div>
+
+    <!-- نموذج إضافة بند جديد -->
+    <section class="add-card">
+      <h2>إضافة التزام أو مصروف</h2>
+      <form id="itemForm" class="item-form">
+        <input type="text" id="itemTitle" placeholder="اسم البند (مثلاً: إيجار، نت، قسط، سماعة...)" required />
+        <input type="number" id="itemAmount" placeholder="المبلغ (ج.م)" min="1" required />
+        
+        <select id="itemPriority">
+          <option value="essential">🔥 مهم (أولوية أولى)</option>
+          <option value="non_essential">✨ غير مهم (رغبة / رفاهية)</option>
+        </select>
+
+        <select id="itemRecurring">
+          <option value="monthly">🔁 التزام كل شهر</option>
+          <option value="once">1️⃣ الشهر ده بس</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">+ إضافة للقائمة</button>
+      </form>
+    </section>
+
+    <!-- التبويبات: القائمة النشطة vs الأرشيف -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="activeTab">
+        📋 قائمة الأولويات (<span id="activeCount">0</span>)
+      </button>
+      <button class="tab-btn" data-tab="archiveTab">
+        🗂️ سجل المدفوعات / الأرشيف (<span id="archiveCount">0</span>)
+      </button>
+    </div>
+
+    <!-- جدول الأولويات النشطة -->
+    <section id="activeTab" class="tab-content active">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>دفع؟</th>
+              <th>البند</th>
+              <th>المبلغ</th>
+              <th>الأولوية</th>
+              <th>التكرار</th>
+              <th>حذف</th>
+            </tr>
+          </thead>
+          <tbody id="activeTableBody"></tbody>
+        </table>
+        <p id="emptyActiveMsg" class="empty-msg">مفيش التزامات مضافة لسه.. ابدأ ضيف أولوياتك فوق!</p>
+      </div>
+    </section>
+
+ <!-- جدول الأرشيف -->
+    <section id="archiveTab" class="tab-content">
+      <div class="archive-header">
+        <p class="subtitle">البنود اللي تم دفعها بتتحفظ هنا؛ تقدر ترجّع أي بند للقائمة لو دوست غلط أو تمسحه نهائيًا.</p>
+        <button id="clearArchiveBtn" class="btn btn-danger-outline">🗑️ مسح الأرشيف بالكامل</button>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>البند</th>
+              <th>المبلغ المدفوع</th>
+              <th>الأولوية</th>
+              <th>التكرار</th>
+              <th>تاريخ الدفع</th>
+              <th>إرجاع</th>
+              <th>مسح نهائي</th>
+            </tr>
+          </thead>
+          <tbody id="archiveTableBody"></tbody>
+        </table>
+        <p id="emptyArchiveMsg" class="empty-msg">الأرشيف فاضي حاليًا.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
