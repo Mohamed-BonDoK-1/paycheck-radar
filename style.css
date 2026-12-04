@@ -30,6 +30,14 @@ html, body {
 
 body {
   padding: 14px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(14px + env(safe-area-inset-left, 0px));
+  padding-right: calc(14px + env(safe-area-inset-right, 0px));
+}
+
+[hidden] {
+  display: none !important;
 }
 
 .app-container {
@@ -105,7 +113,7 @@ body {
   width: 100%;
 }
 
-.salary-input-card, .stat-card, .add-card, .tab-content {
+.salary-input-card, .stat-card, .add-card, .tab-content, .backup-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -388,6 +396,58 @@ th {
   font-size: 0.88rem;
 }
 
+.btn-small {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  width: auto;
+}
+
+.cycle-label {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.backup-card {
+  margin-top: 16px;
+}
+
+.backup-card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--surface-light);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 50;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 @media (min-width: 768px) {
   body {
     padding: 20px;
@@ -430,6 +490,14 @@ th {
 
   .item-form .btn,
   .input-group .btn {
+    width: auto;
+  }
+
+  .backup-actions {
+    display: flex;
+  }
+
+  .backup-actions .btn {
     width: auto;
   }
 
