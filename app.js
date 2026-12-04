@@ -134,13 +134,11 @@ document.getElementById('newMonthBtn').addEventListener('click', () => {
   if (confirm('بداية شهر جديد؟ هيرجع القبض كامل، والالتزامات الشهرية هترجع للقائمة عشان تدفعها من جديد.')) {
     const monthlyFromArchive = state.archive.filter(i => i.recurring === 'monthly' && i.isCurrentCycle !== false);
 
-    // تحويل كل عناصر الأرشيف الحالية إلى سجل شهور سابقة (لا تُخصم من القبض الجديد)
     state.archive = state.archive.map(item => ({
       ...item,
       isCurrentCycle: false
     }));
 
-    // إرجاع الالتزامات الشهرية للقائمة النشطة
     monthlyFromArchive.forEach(item => {
       state.items.push({
         id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
@@ -175,7 +173,6 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 
 // رسم الواجهة وحساب الأرقام
 function render() {
-  // ترتيب ذكي: المهم أولاً، ثم غير المدفوع، ثم غير المهم
   const sortedItems = [...state.items].sort((a, b) => {
     if (a.priority !== b.priority) {
       return a.priority === 'essential' ? -1 : 1;
@@ -186,7 +183,6 @@ function render() {
     return 0;
   });
 
-  // حساب المدفوع في الشهر الحالي فقط (عشان مع بداية شهر جديد القبض يرجع كامل)
   const paidActive = state.items
     .filter(i => i.isPaid)
     .reduce((sum, i) => sum + i.amount, 0);
@@ -198,7 +194,6 @@ function render() {
   const totalPaid = paidActive + paidArchiveCurrentCycle;
   const remaining = state.salary - totalPaid;
 
-  // إجمالي الالتزامات المهمة للشهر الحالي
   const totalEssential =
     state.items.filter(i => i.priority === 'essential').reduce((sum, i) => sum + i.amount, 0) +
     state.archive.filter(i => i.priority === 'essential' && i.isCurrentCycle !== false).reduce((sum, i) => sum + i.amount, 0);
@@ -209,7 +204,6 @@ function render() {
   remEl.textContent = formatMoney(remaining);
   remEl.style.color = remaining < 0 ? '#ef4444' : '#10b981';
 
-  // تنبيه العجز
   const deficitAlert = document.getElementById('deficitAlert');
   if (state.salary > 0 && totalEssential > state.salary) {
     deficitAlert.classList.remove('hidden');
@@ -217,7 +211,6 @@ function render() {
     deficitAlert.classList.add('hidden');
   }
 
-  // رسم الجدول النشط
   const activeBody = document.getElementById('activeTableBody');
   activeBody.innerHTML = '';
   document.getElementById('activeCount').textContent = sortedItems.length;
@@ -250,7 +243,6 @@ function render() {
     activeBody.appendChild(tr);
   });
 
-  // رسم الأرشيف
   const archiveBody = document.getElementById('archiveTableBody');
   archiveBody.innerHTML = '';
   document.getElementById('archiveCount').textContent = state.archive.length;
@@ -275,7 +267,7 @@ function render() {
       </td>
       <td>${item.paidDate}</td>
       <td>
-        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="restoreFromArchive('${item.id}')">
+        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.82rem;" onclick="restoreFromArchive('${item.id}')">
           ↩️ إرجاع
         </button>
       </td>
@@ -286,6 +278,32 @@ function render() {
     archiveBody.appendChild(tr);
   });
 }
+
+// برمجة زرار التثبيت (PWA Install)
+let deferredPrompt = null;
+const installBtn = document.getElementById('installAppBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+installBtn.addEventListener('click', async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      installBtn.style.display = 'none';
+    }
+    deferredPrompt = null;
+  } else {
+    alert('لتثبيت التطبيق:\n• في آيفون (Safari): اضغط زر المشاركة (Share) بالأسفل ثم اختر "إضافة إلى الشاشة الرئيسية".\n• في أندرويد أو الكمبيوتر: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "Add to Home screen".');
+  }
+});
+
+window.addEventListener('appinstalled', () => {
+  installBtn.style.display = 'none';
+});
 
 // تسجيل Service Worker عشان يشتغل أوفلاين
 if ('serviceWorker' in navigator) {
