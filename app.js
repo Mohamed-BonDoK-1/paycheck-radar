@@ -126,10 +126,7 @@ document.getElementById('clearArchiveBtn').addEventListener('click', () => {
   }
 });
 
-// بداية شهر جديد:
-// 1. القبض يرجع كامل (المدفوعات السابقة تتقفل كسجل تاريخي بدون خصم من الشهر الجديد)
-// 2. الالتزامات الشهرية ترجع للقائمة النشطة من غير علامة صح
-// 3. الأرشيف يفضل موجود لحد ما المستخدم يمسحه بنفسه
+// بداية شهر جديد
 document.getElementById('newMonthBtn').addEventListener('click', () => {
   if (confirm('بداية شهر جديد؟ هيرجع القبض كامل، والالتزامات الشهرية هترجع للقائمة عشان تدفعها من جديد.')) {
     const monthlyFromArchive = state.archive.filter(i => i.recurring === 'monthly' && i.isCurrentCycle !== false);
@@ -283,6 +280,10 @@ function render() {
 let deferredPrompt = null;
 const installBtn = document.getElementById('installAppBtn');
 
+if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+  installBtn.style.display = 'none';
+}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredPrompt = e;
@@ -296,8 +297,14 @@ installBtn.addEventListener('click', async () => {
       installBtn.style.display = 'none';
     }
     deferredPrompt = null;
+    return;
+  }
+
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS) {
+    alert('لتثبيت التطبيق على آيفون (Safari):\nاضغط زر المشاركة (Share) بالأسفل ثم اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).');
   } else {
-    alert('لتثبيت التطبيق:\n• في آيفون (Safari): اضغط زر المشاركة (Share) بالأسفل ثم اختر "إضافة إلى الشاشة الرئيسية".\n• في أندرويد أو الكمبيوتر: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "Add to Home screen".');
+    alert('لتثبيت التطبيق:\nافتح قائمة المتصفح (⋮) ثم اختر "Install app" أو "Add to Home screen" (أو "Create shortcut").');
   }
 });
 
@@ -307,7 +314,7 @@ window.addEventListener('appinstalled', () => {
 
 // تسجيل Service Worker عشان يشتغل أوفلاين
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js?v=4').catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=5').catch(() => {});
 }
 
 loadState();
