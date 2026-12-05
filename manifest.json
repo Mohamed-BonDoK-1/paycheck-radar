@@ -1,6 +1,6 @@
 {
-  "name": "رادار القبض",
-  "short_name": "رادار القبض",
+  "name": "Salary Tracker",
+  "short_name": "Salary Tracker",
   "description": "رتّب أولوياتك أول ما القبض ينزل واعرف كل جنيه راح فين",
   "id": "/",
   "start_url": "/index.html",
